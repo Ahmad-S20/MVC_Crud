@@ -1,0 +1,42 @@
+﻿@model Company
+@section heading {
+Company
+}
+
+@section title {
+Create
+}
+
+
+@* <form method="post" action="/admin/Companies/create">
+    <div class="form-group">
+        <label for="exampleInputEmail1">Name</label>
+        <input name="name" type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Name">
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form> *@
+
+
+@* @using(@Html.BeginForm(FormMethod.Post)) *@
+@* { *@
+@*     <div class="form-group"> *@
+@*         @Html.LabelFor(c=>c.Name) *@
+@*         @Html.EditorFor(c => c.Name, new{htmlAttributes = new {@class="form-control"}}) *@
+@*         @Html.ValidationMessageFor(c=> c.Name) *@
+@*     </div> *@
+@*     <button type="submit" class="btn btn-primary">Create</button> *@
+@* } *@
+
+<form asp-area="admin"  asp-controller="Companies" asp-action="create">
+    <div class="form-group">
+        <label for="exampleInputEmail1">Name</label>
+        <label asp-for="Name" class="form-control">company Nameee</label>
+        <input asp-for="Name"  class="form-control" id="exampleInputEmail1" placeholder="Enter Name">
+        <span class="text-danger" asp-validation-for="Name"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>

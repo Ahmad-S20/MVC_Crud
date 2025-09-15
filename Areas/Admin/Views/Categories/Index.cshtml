@@ -1,0 +1,29 @@
+﻿@model List<Category>
+
+@section heading {
+Categories
+}
+
+@section title {
+show all
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th style="width: 10px">#</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>           
+                <td>@item.id</td>
+                <td>@item.name</td>
+                <td><a type="button" class="btn btn-block btn-danger" href="/admin/categories/delete/@item.id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

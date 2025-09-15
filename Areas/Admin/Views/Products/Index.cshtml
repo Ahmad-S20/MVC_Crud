@@ -1,0 +1,32 @@
+﻿@model List<Product>
+
+@section heading {
+        Products
+}
+
+@section title {
+    show all Products
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th style="width: 10px">#</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                 <a type="button" class="btn btn-block btn-danger" href="/admin/products/delete/@item.Id">Delete</a>
+                <a type="button" class="btn btn-block btn-danger" href="/admin/products/Edit/@item.Id">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
